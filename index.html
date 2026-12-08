@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M & K ❤️ 2027</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,sans-serif}
+body{background:linear-gradient(180deg,#2B0008,#6B0A1F 45%,#1A0005);color:#fff;min-height:100vh;overflow-x:hidden}
+.hidden{display:none!important}
+.heart{position:fixed;top:-30px;z-index:1;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(20deg)}}
+#loading{position:fixed;inset:0;background:#2B0008;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:100}
+.load-heart{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,#FF2D55,#800020);display:flex;align-items:center;justify-content:center;font-size:48px}
+#lock{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;position:relative;z-index:2}
+.fancy-img{width:160px;height:160px;border-radius:50%;object-fit:cover;border:4px solid #FFD700}
+.mk{font-size:82px;font-weight:900;margin-top:16px;color:#FFD700}
+.year-fancy{font-size:48px;font-weight:900;letter-spacing:12px}
+.line-gold{width:190px;height:3px;border-radius:10px;margin:14px auto;background:gold}
+.lock-box{background:#ffffff14;border:1.5px solid #FF2D55;border-radius:25px;padding:16px;width:100%;max-width:340px}
+.lock-box input{width:100%;background:transparent;border:none;outline:none;color:#fff;font-size:22px;text-align:center}
+.lock-btn{margin-top:16px;background:#FF2D55;border:none;color:#fff;padding:14px;border-radius:30px;font-size:19px;font-weight:800;width:100%;max-width:340px}
+#main{padding:18px;position:relative;z-index:2}
+.stage{background:#5A0012;border:1px solid #FF2D55;border-radius:28px;padding:22px;margin:15px 0;text-align:center;overflow:hidden}
+.progress{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.dot{width:35px;height:10px;border-radius:20px;background:#ffffff33}
+.dot.active{background:#FF2D55}
+.next-btn{background:#FF2D55;border:none;color:#fff;width:100%;padding:16px;border-radius:30px;font-size:19px;font-weight:900;margin-top:16px}
+.back-btn{background:transparent;border:1.5px solid #FF2D55;color:#FFC2CD;width:100%;padding:12px;border-radius:30px;font-size:16px;margin-top:10px}
+#typedMsg{white-space:pre-wrap!important;word-break:break-word!important;overflow-wrap:anywhere!important;width:100%;display:block;line-height:2;font-size:18px;text-align:center;background:#00000044;border-radius:20px;padding:16px;margin:14px 0;min-height:180px}
+.counter{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.counter div{background:#FF2D55;border-radius:18px;padding:14px 5px}
+.counter b{font-size:25px;display:block}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.flip{height:155px;perspective:900px}
+.flip-inner{position:relative;width:100%;height:100%;transition:.7s;transform-style:preserve-3d}
+.flip.flipped .flip-inner{transform:rotateY(180deg)}
+.flip-front,.flip-back{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;backface-visibility:hidden;padding:12px;text-align:center}
+.flip-front{background:#3D0010;border:1.5px solid #FF2D55}
+.flip-back{transform:rotateY(180deg);background:#FF2D55}
+.flip-front span{font-size:38px}
+.photo-card{background:#ffffff10;border:1px solid #FF2D5544;border-radius:28px;overflow:hidden;padding:10px 10px 16px;margin:16px 0}
+.photo-card img{width:100%;height:280px;object-fit:cover;border-radius:20px;display:block}
+.photo-card p{text-align:center;font-size:18px;font-weight:800;margin-top:12px}
+</style>
+</head>
+<body>
+<div id="loading"><div class="load-heart">❤️</div><h2 style="margin-top:16px">جاري التحميل</h2></div>
+<div id="lock" class="hidden">
+<img class="fancy-img" src="lock.jpg">
+<div class="mk">M & K</div>
+<div class="year-fancy">2027</div>
+<div class="line-gold"></div>
+<div style="font-size:22px;font-weight:800;color:#FFC2CD">بيكي ❤️ كل اللي هنا ليكي</div>
+<div class="lock-box" style="margin-top:18px"><input id="pass" type="text" placeholder="الباسورد love"></div>
+<button class="lock-btn" onclick="checkPass()">يلا بسرعة افتحي 😍❤️</button>
+<p id="err" style="color:#FF6B81;margin-top:10px"></p>
+</div>
+<div id="main" class="hidden">
+<div style="text-align:center"><span style="background:#FF1030;padding:7px 18px;border-radius:30px;font-size:14px;font-weight:800">✨ بحبك ❤️</span></div>
+<div style="font-size:52px;font-weight:900;text-align:center;margin:16px 0">KERO ❤️</div>
+<div class="progress"><div class="dot active" id="dot1"></div><div class="dot" id="dot2"></div><div class="dot" id="dot3"></div><div class="dot" id="dot4"></div></div>
+<div id="stage1" class="stage">
+<div style="font-size:45px">💌</div><h2>المرحلة 1 من 4 ❤️</h2><p style="margin:10px 0;color:#FFC2CD">اقري الرسالة دي الأول</p>
+<div id="typedMsg"></div>
+<div style="margin-top:10px"><div style="font-size:19px;font-weight:800">❤️ أول يوم الي جيتي نورتي حياتي❤️</div><div style="background:#00000066;display:inline-block;padding:9px 18px;border-radius:30px;margin:10px 0">📅 13 نوفمبر 2026 ❤️</div>
+<div class="counter"><div><b id="y">0</b><span>سنة</span></div><div><b id="d">0</b><span>يوم</span></div><div><b id="h">0</b><span>ساعة</span></div><div><b id="m">0</b><span>دقيقة</span></div><div><b id="s">0</b><span>ثانية</span></div><div><b>∞</b><span>حب</span></div></div></div>
+<button class="next-btn" onclick="goStage(2)">لسه مخلصناش كملي كده 😍❤️ 👇</button>
+</div>
+<div id="stage2" class="stage hidden">
+<div style="font-size:45px">🃏</div><h2>المرحلة 2 من 4 ❤️</h2><p style="margin:10px 0;color:#FFC2CD">دوسي على الكروت 😍</p>
+<div class="cards">
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><span>🙆🏻</span><p>انا اول كرت 🙆🏻</p></div><div class="flip-back"><p>بحبك ❤️</p></div></div></div>
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><span>😂♥️</span><p>ياهبله 😂♥️</p></div><div class="flip-back"><p>بموت فيكي ❤️</p></div></div></div>
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><span>😍</span><p>هنا اعوو 😍</p></div><div class="flip-back"><p>هنا اعوو بحبك 😍</p></div></div></div>
+<div class="flip" onclick="this.classList.toggle('flipped')"><div class="flip-inner"><div class="flip-front"><span>💗😘</span><p>دوسي يروحي 💗😘</p></div><div class="flip-back"><p>بعشقكك ❤️</p></div></div></div>
+</div>
+<button class="next-btn" onclick="goStage(3)">لسه مخلصناش كملي كده 😍❤️ 👇</button>
+<button class="back-btn" onclick="goStage(1)">⬅ ارجعي</button>
+</div>
+<div id="stage3" class="stage hidden">
+<div style="font-size:45px">📸</div><h2>المرحلة 3 من 4 ❤️</h2><p style="margin:10px 0;color:#FFC2CD">حياتي باختصار هنا 👇</p>
+<div class="photo-card"><img src="photo1.jpg"><p>بحبك يا نور عيني ❤️</p></div>
+<div class="photo-card"><img src="photo2.jpg"><p>كل لحظة في عمري اتمني تكوني معايا ❤️</p></div>
+<div class="photo-card"><img src="photo3.jpg"><p>انتي انا والقمر 😍❤️</p></div>
+<div class="photo-card"><img src="photo4.jpg"><p>الي قاعدة ف قلبي ومربعة ❤️😍</p></div>
+<button class="next-btn" onclick="goStage(4)">لسه مخلصناش كملي كده 😍❤️ 👇</button>
+<button class="back-btn" onclick="goStage(2)">⬅ ارجعي</button>
+</div>
+<div id="stage4" class="stage hidden">
+<div style="font-size:70px">💍❤️</div><h2 style="font-size:28px">خلاص وصلتي للآخر 😍</h2>
+<p style="line-height:1.9;margin:16px 0;font-size:19px">كل سنة واحنا مع بعض ❤️<br>ربنا يخليكي ليا وميحرمنيش منك ابدا<br>انتي أحلى حاجة حصلتلي<br>بحبك وبموت فيكي وبعشقكك ❤️</p>
+<div style="font-size:40px">M & K<br>2027 ❤️</div>
+<button class="back-btn" onclick="goStage(1)">🔄 شوفيهم من الأول تاني</button>
+</div>
+</div>
+<audio id="song" loop><source src="song.mp3" type="audio/mpeg"></audio>
+<script>
+var MY_PASS="love";
+var startDate=new Date("2026-11-13T00:00:00");
+for(var i=0;i<20;i++){var h=document.createElement("div");h.className="heart";h.innerHTML="❤️";h.style.left=Math.random()*95+"vw";h.style.fontSize=(14+Math.random()*18)+"px";h.style.animationDuration=(3+Math.random()*4)+"s";h.style.opacity="0.7";document.body.appendChild(h);}
+setTimeout(function(){document.getElementById("loading").classList.add("hidden");document.getElementById("lock").classList.remove("hidden");},1500);
+function checkPass(){
+var p=document.getElementById("pass").value.trim().toLowerCase();
+if(p===MY_PASS){document.getElementById("lock").classList.add("hidden");document.getElementById("main").classList.remove("hidden");var s=document.getElementById("song");s.currentTime=50;s.play().catch(function(){});startCounter();typeLetter();}
+else{document.getElementById("err").innerText="الباسورد غلط يا قلبي 😅 جربي love";}
+}
+function goStage(n){for(var i=1;i<=4;i++){document.getElementById("stage"+i).classList.add("hidden");document.getElementById("dot"+i).classList.remove("active");}document.getElementById("stage"+n).classList.remove("hidden");document.getElementById("dot"+n).classList.add("active");window.scrollTo({top:0,behavior:"smooth"});}
+var typedDone=false;
+function typeLetter(){
+if(typedDone) return;typedDone=true;
+var text="بما ان داخل بيكي 2027 هديه بسيطه ليكي بحبك ينور عيني ايوا عارفك في وقت قصير بس عرفت معاكي الحب مش بي السنين ممكن يكون في يوم عادي ربنا يخليكي ليا ينور عيني وميحرمنيش منك ابدا معه انك بديقني كتير بس بحبك برضو مش بزعل منك ولا هزعل منك كملي بق 😂♥️";
+var el=document.getElementById("typedMsg");el.innerText="";var i=0;
+var timer=setInterval(function(){el.innerText+=text[i];i++;if(i>=text.length) clearInterval(timer);},35);
+}
+function startCounter(){function update(){var now=new Date();var diff=now-startDate;var sec=Math.floor(diff/1000);document.getElementById("y").innerText=Math.floor(sec/(365*24*3600));document.getElementById("d").innerText=Math.floor((sec%(365*24*3600))/(24*3600));document.getElementById("h").innerText=Math.floor((sec%(24*3600))/3600);document.getElementById("m").innerText=Math.floor((sec%3600)/60);document.getElementById("s").innerText=sec%60;}update();setInterval(update,1000);}
+</script>
+</body>
+</html>
